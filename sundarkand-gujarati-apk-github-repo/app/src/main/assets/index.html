@@ -141,6 +141,117 @@
       position: fixed; bottom: 16px; right: 16px; background: var(--surface); border: 1px solid var(--border);
       box-shadow: var(--shadow); border-radius: 999px; padding: 8px 14px; display: flex; align-items: center; gap: 8px; z-index: 60;
     }
+    .resume-sync-btn {
+      position: fixed; bottom: 16px; left: 16px; z-index: 65; display: none;
+      background: var(--accent); color: #fff; border: none; border-radius: 999px;
+      padding: 9px 15px; font-weight: 700; box-shadow: 0 4px 16px rgba(0,0,0,0.28); cursor: pointer;
+    }
+    .sync-toast {
+      position: fixed; top: 76px; left: 50%; transform: translateX(-50%); z-index: 140;
+      background: var(--text); color: var(--surface); padding: 8px 16px; border-radius: 999px;
+      font-size: 0.84rem; font-weight: 600; box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+      opacity: 0; pointer-events: none; transition: opacity 0.22s;
+    }
+    .sync-toast.show { opacity: 1; }
+
+    /* YouTube Video + Lyric Sync Dock */
+    .video-dock {
+      background: var(--surface); border: 1px solid var(--border); border-left: 5px solid var(--accent);
+      border-radius: 14px; padding: 14px 16px; margin-bottom: 18px; box-shadow: var(--shadow);
+    }
+    .video-dock-header {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+      margin-bottom: 10px;
+    }
+    .video-dock-title {
+      font-family: 'Noto Serif Gujarati', serif; font-weight: 700; color: var(--accent);
+      font-size: 1rem; display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+    }
+    .video-time-badge {
+      background: var(--accent-soft); color: var(--accent); border: 1px solid var(--border);
+      border-radius: 999px; padding: 2px 10px; font-size: 0.78rem; font-weight: 700;
+      font-family: 'Noto Sans Gujarati', sans-serif;
+    }
+    .video-dock-body {
+      display: grid; grid-template-columns: minmax(220px, 320px) 1fr; gap: 14px; align-items: center;
+    }
+    .yt-frame-wrap {
+      position: relative; width: 100%; aspect-ratio: 16 / 9; background: #000;
+      border-radius: 10px; overflow: hidden; border: 1px solid var(--border);
+    }
+    .yt-frame-wrap iframe, .yt-frame-wrap #ytPlayer {
+      position: absolute; inset: 0; width: 100%; height: 100%; border: 0;
+    }
+    .yt-controls-panel { display: flex; flex-direction: column; gap: 9px; }
+    .yt-btn-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .yt-status-line {
+      font-size: 0.84rem; color: var(--text-muted); background: var(--surface-alt);
+      border: 1px solid var(--border); border-radius: 8px; padding: 7px 10px;
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px;
+    }
+    .yt-status-line strong { color: var(--accent); }
+    .yt-fallback-row {
+      display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 0.8rem; color: var(--text-muted);
+    }
+    .yt-fallback-link {
+      color: var(--accent); font-weight: 700; text-decoration: none;
+    }
+    .sync-settings-panel {
+      display: none; margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--border);
+      font-size: 0.84rem;
+    }
+    .sync-settings-panel.open { display: block; }
+    .sync-settings-row {
+      display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 8px;
+    }
+    .sync-json-box {
+      width: 100%; min-height: 68px; margin-top: 6px; padding: 8px; border-radius: 8px;
+      border: 1px solid var(--border); background: var(--bg); color: var(--text);
+      font-family: monospace; font-size: 0.76rem; display: none;
+    }
+    .video-dock.is-mini {
+      position: fixed; bottom: 68px; left: 12px; right: 12px; max-width: 540px; margin: 0 auto;
+      z-index: 85; padding: 10px 12px; border-left-width: 4px;
+      box-shadow: 0 8px 28px rgba(0,0,0,0.28);
+    }
+    .video-dock.is-mini .video-dock-header { margin-bottom: 6px; }
+    .video-dock.is-mini .video-dock-body {
+      grid-template-columns: 128px 1fr; gap: 10px;
+    }
+    .video-dock.is-mini .yt-frame-wrap { width: 128px; height: 72px; aspect-ratio: auto; }
+    .video-dock.is-mini .yt-fallback-row { display: none; }
+    .video-dock.is-collapsed .video-dock-body,
+    .video-dock.is-collapsed .sync-settings-panel { display: none; }
+    .video-dock.is-collapsed .video-dock-header { margin-bottom: 0; }
+    @media (max-width: 720px) {
+      .video-dock-body { grid-template-columns: 1fr; }
+      .video-dock.is-mini .video-dock-body { grid-template-columns: 112px 1fr; }
+      .video-dock.is-mini .yt-frame-wrap { width: 112px; height: 63px; }
+    }
+
+    /* Card & line active sync highlighting */
+    .card-meta-left, .card-meta-right { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+    .card-time-badge {
+      font-size: 0.74rem; color: var(--text-muted); background: var(--surface-alt);
+      border: 1px solid var(--border); border-radius: 999px; padding: 1px 8px;
+    }
+    .card-time-badge.is-pinned {
+      background: var(--accent-soft); color: var(--accent); border-color: var(--accent); font-weight: 700;
+    }
+    .card-sync-btn {
+      background: var(--surface-alt); color: var(--text); border: 1px solid var(--border);
+      border-radius: 6px; padding: 3px 8px; font-size: 0.76rem; font-weight: 600; cursor: pointer;
+    }
+    .card-sync-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .card-sync-btn.pinned { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .verse-card.sync-active-card {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px var(--accent-soft), var(--shadow);
+    }
+    .sync-line { transition: background 0.22s, color 0.22s; border-radius: 6px; padding: 1px 6px; }
+    .sync-line.sync-active-line {
+      background: var(--accent-soft); color: var(--accent); font-weight: 700;
+    }
     footer { text-align: center; padding: 24px 16px 70px; color: var(--text-muted); font-size: 0.85rem; }
   </style>
 </head>
@@ -180,6 +291,71 @@
       <div class="doha-grid" id="dohaIndex"></div>
     </aside>
     <main>
+      <section class="video-dock" id="videoDock" aria-label="YouTube વિડિયો અને લિરિક્સ સિંક">
+        <div class="video-dock-header">
+          <div class="video-dock-title">
+            <span>🎬 સુંદરકાંડ વિડિયો પાઠ (હરણી મંદિર)</span>
+            <span class="video-time-badge" id="ytTimeBadge">00:00 / 00:00</span>
+          </div>
+          <div class="yt-btn-row">
+            <button class="btn" id="miniPlayerBtn" onclick="toggleMiniPlayer()">📌 મિની પ્લેયર</button>
+            <button class="btn" id="collapsePlayerBtn" onclick="toggleCollapsePlayer()">▾ સંકેલો</button>
+          </div>
+        </div>
+        <div class="video-dock-body">
+          <div class="yt-frame-wrap">
+            <div id="ytPlayer"></div>
+          </div>
+          <div class="yt-controls-panel">
+            <div class="yt-btn-row">
+              <button class="btn active" id="ytPlayBtn" onclick="toggleYtPlay()">▶ ચલાવો</button>
+              <button class="btn" onclick="seekYtBy(-10)">⏪ 10s</button>
+              <button class="btn" onclick="seekYtBy(10)">⏩ 10s</button>
+              <button class="btn active" id="syncToggleBtn" onclick="toggleAutoSync()">🔄 સિંક: ચાલુ</button>
+              <select id="ytRateSelect" onchange="setYtRate(this.value)" title="વિડિયો ગતિ">
+                <option value="0.75">0.75x</option>
+                <option value="1" selected>1x</option>
+                <option value="1.25">1.25x</option>
+              </select>
+              <button class="btn" id="syncSettingsBtn" onclick="toggleSyncSettings()">⚙ સિંક સેટિંગ્સ</button>
+            </div>
+            <div class="yt-status-line">
+              <span id="ytStatusText">YouTube પ્લેયર લોડ થઈ રહ્યું છે...</span>
+              <strong id="ytCurrentBlockLabel">પ્રારંભિક સ્તુતિ</strong>
+            </div>
+            <div class="yt-fallback-row">
+              <span>કોઈ પણ દોહા પર <strong>▶ અહીંથી</strong> અથવા <strong>📍 સિંક</strong> દબાવી સીધું સિંક કરો.</span>
+              <a class="yt-fallback-link" href="https://youtu.be/wC67mhX958Q" target="_blank" rel="noopener">↗ YouTube માં ખોલો</a>
+              <button class="card-sync-btn" onclick="reloadYouTubeApi()">↻ ફરી લોડ</button>
+            </div>
+          </div>
+        </div>
+        <div class="sync-settings-panel" id="syncSettingsPanel">
+          <div class="sync-settings-row">
+            <span>સમય ઓફસેટ:</span>
+            <button class="btn" onclick="adjustGlobalOffset(-5)">-5s</button>
+            <button class="btn" onclick="adjustGlobalOffset(-1)">-1s</button>
+            <strong id="offsetValueLabel">0s</strong>
+            <button class="btn" onclick="adjustGlobalOffset(1)">+1s</button>
+            <button class="btn" onclick="adjustGlobalOffset(5)">+5s</button>
+            <button class="btn" onclick="resetGlobalOffset()">0s કરો</button>
+          </div>
+          <div class="sync-settings-row">
+            <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;">
+              <input type="checkbox" id="includeEndingChk" checked onchange="toggleIncludeEnding(this.checked)" />
+              <span>વિડિયોમાં ચાલીસા અને આરતી પણ સામેલ છે</span>
+            </label>
+            <span class="video-time-badge" id="pinCountBadge">પિન કરેલા દોહા: 0</span>
+            <button class="btn" onclick="resetAllPins()">બધા પિન સાફ કરો</button>
+            <button class="btn" onclick="toggleSyncJsonBox()">📋 સિંક ડેટા શેર/સેવ</button>
+          </div>
+          <textarea class="sync-json-box" id="syncJsonBox" placeholder='{"offset":0,"includeEnding":true,"anchors":{}}'></textarea>
+          <div class="sync-settings-row" id="syncJsonActions" style="display:none;margin-top:6px;">
+            <button class="btn active" onclick="importSyncJson()">આ ડેટા લાગુ કરો</button>
+            <button class="btn" onclick="copySyncJson()">કોપી કરો</button>
+          </div>
+        </div>
+      </section>
       <div class="continue-banner" id="continueBanner">
         <span id="bookmarkText">તમારું સેવ કરેલ બુકમાર્ક ઉપલબ્ધ છે.</span>
         <div style="display:flex;gap:6px;">
@@ -190,6 +366,8 @@
       <div id="readerContainer"></div>
     </main>
   </div>
+  <div class="sync-toast" id="syncToast"></div>
+  <button class="resume-sync-btn" id="resumeSyncBtn" onclick="resumeAutoSyncScroll()">🔄 ચાલુ લિરિક્સ પર જાઓ</button>
   <div class="paath-bar">
     <button class="btn" id="autoScrollBtn" onclick="toggleAutoScroll()">▶ ઓટો-સ્ક્રોલ પાઠ</button>
     <select id="scrollSpeed">
@@ -260,14 +438,26 @@
         if (!filtered.length) return;
         html += `<div class="section-banner"><h2>${sec.title}</h2><p>${sec.subtitle} • ${sec.pages}</p></div>`;
         filtered.forEach(({ b, idx }) => {
-          const versesHtml = b.verses.map(v => `<div class="chaupai-line ${v.startsWith('છં') ? 'chhand-line' : ''}">${highlight(v, q)}</div>`).join('');
-          const dohaHtml = b.dohaLines?.length ? `<div class="doha-box"><div class="doha-label">${highlight(b.dohaHeader, q)}</div>${b.dohaLines.map(l => `<div>${highlight(l, q)}</div>`).join('')}</div>` : '';
-          const refrainHtml = b.refrain ? `<div class="refrain-box">${highlight(b.refrain, q)}</div>` : '';
-          const closingHtml = b.closingDohaLines ? `<div class="doha-box"><div class="doha-label">${highlight(b.closingDohaHeader, q)}</div>${b.closingDohaLines.map(l => `<div>${highlight(l, q)}</div>`).join('')}</div>` : '';
-          html += `<article class="verse-card" id="block-${sec.id}-${idx}" data-label="${sec.title} • ${b.title} (પૃષ્ઠ ${b.page})" data-chip="chip-${sec.id}-${idx}"><div class="card-meta"><strong>${highlight(b.title, q)}</strong><span>પૃષ્ઠ ${b.page}</span></div><div class="chaupai-list">${versesHtml}</div>${dohaHtml}${refrainHtml}${closingHtml}</article>`;
+          const blockId = `block-${sec.id}-${idx}`;
+          let lineIdx = 0;
+          const versesHtml = b.verses.map(v => {
+            const cur = lineIdx++;
+            return `<div class="chaupai-line sync-line ${v.startsWith('છં') ? 'chhand-line' : ''}" data-line-idx="${cur}">${highlight(v, q)}</div>`;
+          }).join('');
+          const dohaHtml = b.dohaLines?.length ? `<div class="doha-box"><div class="doha-label">${highlight(b.dohaHeader, q)}</div>${b.dohaLines.map(l => {
+            const cur = lineIdx++;
+            return `<div class="sync-line" data-line-idx="${cur}">${highlight(l, q)}</div>`;
+          }).join('')}</div>` : '';
+          const refrainHtml = b.refrain ? `<div class="refrain-box sync-line" data-line-idx="${lineIdx++}">${highlight(b.refrain, q)}</div>` : '';
+          const closingHtml = b.closingDohaLines ? `<div class="doha-box"><div class="doha-label">${highlight(b.closingDohaHeader, q)}</div>${b.closingDohaLines.map(l => {
+            const cur = lineIdx++;
+            return `<div class="sync-line" data-line-idx="${cur}">${highlight(l, q)}</div>`;
+          }).join('')}</div>` : '';
+          html += `<article class="verse-card" id="${blockId}" data-label="${sec.title} • ${b.title} (પૃષ્ઠ ${b.page})" data-chip="chip-${sec.id}-${idx}"><div class="card-meta"><div class="card-meta-left"><strong>${highlight(b.title, q)}</strong><span class="card-time-badge" id="time-${blockId}">00:00</span></div><div class="card-meta-right"><span>પૃષ્ઠ ${b.page}</span><button class="card-sync-btn" onclick="playFromBlock('${blockId}')" title="આ દોહાથી વિડિયો ચલાવો">▶ અહીંથી</button><button class="card-sync-btn" id="pin-${blockId}" onclick="pinBlockToCurrentTime('${blockId}')" title="હાલનો વિડિયો સમય આ દોહા પર સેટ કરો">📍 સિંક</button></div></div><div class="chaupai-list">${versesHtml}</div>${dohaHtml}${refrainHtml}${closingHtml}</article>`;
         });
       });
       document.getElementById('readerContainer').innerHTML = html || `<div class="verse-card" style="text-align:center;">કોઈ પરિણામ મળ્યું નથી.</div>`;
+      refreshSyncUI();
     }
     function saveBookmark() {
       const cards = Array.from(document.querySelectorAll('.verse-card'));
@@ -297,6 +487,10 @@
       }
     }
     window.addEventListener('scroll', () => {
+      if (Date.now() > programmaticScrollUntil && ytPlaying && autoSyncEnabled) {
+        userScrolledAway = true;
+        document.getElementById('resumeSyncBtn').style.display = 'inline-flex';
+      }
       let current = null;
       document.querySelectorAll('.verse-card').forEach(c => { if (c.getBoundingClientRect().top <= 190) current = c; });
       if (current) {
@@ -306,8 +500,562 @@
         if (chip) chip.classList.add('current');
       }
     }, { passive: true });
+
+    // --- YouTube Video Player & Two-Way Sundarkand Lyric Sync ---
+    const YOUTUBE_VIDEO_ID = 'wC67mhX958Q';
+    const SYNC_STORAGE_KEY = 'sk_sync_config_' + YOUTUBE_VIDEO_ID;
+    const DEFAULT_FALLBACK_DURATION = 5400; // 90 min placeholder until video metadata loads
+
+    let ytPlayer = null;
+    let ytReady = false;
+    let ytPlaying = false;
+    let ytSyncTimer = null;
+    let autoSyncEnabled = localStorage.getItem('sk_auto_sync') !== '0';
+    let userScrolledAway = false;
+    let programmaticScrollUntil = 0;
+    let activeSyncBlockId = null;
+    let activeSyncLineIdx = -1;
+    let toastTimer = null;
+    let ytLoadTimeout = null;
+    let pendingSeekSeconds = null;
+
+    function loadSyncConfig() {
+      try {
+        const raw = localStorage.getItem(SYNC_STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          return {
+            offset: Number(parsed.offset) || 0,
+            includeEnding: parsed.includeEnding !== false,
+            anchors: parsed.anchors && typeof parsed.anchors === 'object' ? parsed.anchors : {}
+          };
+        }
+      } catch (e) {}
+      return { offset: 0, includeEnding: true, anchors: {} };
+    }
+    let syncConfig = loadSyncConfig();
+
+    function saveSyncConfig() {
+      localStorage.setItem(SYNC_STORAGE_KEY, JSON.stringify(syncConfig));
+    }
+
+    function buildSyncCatalog() {
+      const catalog = [];
+      SCRIPTURE_DATA.forEach(sec => {
+        sec.blocks.forEach((b, idx) => {
+          const blockId = `block-${sec.id}-${idx}`;
+          const linesInOrder = [];
+          const domIndices = [];
+          const vCount = b.verses ? b.verses.length : 0;
+          const dCount = b.dohaLines ? b.dohaLines.length : 0;
+
+          if (sec.id === 'chalisa' || sec.id === 'aarti') {
+            for (let i = 0; i < dCount; i++) {
+              linesInOrder.push({ text: b.dohaLines[i], mult: 1.25 });
+              domIndices.push(vCount + i);
+            }
+            for (let i = 0; i < vCount; i++) {
+              linesInOrder.push({ text: b.verses[i], mult: 1 });
+              domIndices.push(i);
+            }
+          } else {
+            for (let i = 0; i < vCount; i++) {
+              const txt = b.verses[i];
+              linesInOrder.push({ text: txt, mult: txt.startsWith('છં') ? 1.3 : 1 });
+              domIndices.push(i);
+            }
+            for (let i = 0; i < dCount; i++) {
+              linesInOrder.push({ text: b.dohaLines[i], mult: 1.3 });
+              domIndices.push(vCount + i);
+            }
+          }
+
+          let nextDom = vCount + dCount;
+          if (b.refrain) {
+            linesInOrder.push({ text: b.refrain, mult: 1.35 });
+            domIndices.push(nextDom++);
+          }
+          if (b.closingDohaLines) {
+            for (let i = 0; i < b.closingDohaLines.length; i++) {
+              linesInOrder.push({ text: b.closingDohaLines[i], mult: 1.25 });
+              domIndices.push(nextDom++);
+            }
+          }
+
+          const lineWeights = linesInOrder.map(item => Math.max(14, item.text.length) * item.mult);
+          const totalWeight = lineWeights.reduce((a, w) => a + w, 0) || 40;
+          catalog.push({
+            id: blockId,
+            secId: sec.id,
+            title: b.title,
+            dohaNum: b.dohaNum,
+            weight: totalWeight,
+            lineWeights,
+            domIndices
+          });
+        });
+      });
+      return catalog;
+    }
+    const SYNC_CATALOG = buildSyncCatalog();
+    let blockSchedule = {};
+
+    function getEffectiveDuration() {
+      if (ytPlayer && ytReady && typeof ytPlayer.getDuration === 'function') {
+        const d = ytPlayer.getDuration();
+        if (d && d > 10) return d;
+      }
+      return DEFAULT_FALLBACK_DURATION;
+    }
+
+    function distributeSegment(blocks, startIdx, endIdx, tStart, tEnd) {
+      let sumW = 0;
+      for (let i = startIdx; i < endIdx; i++) sumW += blocks[i].weight;
+      if (sumW <= 0) sumW = 1;
+      const span = Math.max(1, tEnd - tStart);
+      let cursor = tStart;
+      for (let i = startIdx; i < endIdx; i++) {
+        const b = blocks[i];
+        const dur = (b.weight / sumW) * span;
+        const bEnd = i === endIdx - 1 ? tStart + span : cursor + dur;
+        const lineStarts = [];
+        let lCursor = cursor;
+        for (let j = 0; j < b.lineWeights.length; j++) {
+          lineStarts.push(lCursor);
+          lCursor += (b.lineWeights[j] / b.weight) * (bEnd - cursor);
+        }
+        blockSchedule[b.id] = {
+          start: cursor,
+          end: bEnd,
+          isPinned: syncConfig.anchors[b.id] !== undefined,
+          lineStarts,
+          domIndices: b.domIndices,
+          meta: b
+        };
+        cursor = bEnd;
+      }
+    }
+
+    function rebuildSyncSchedule() {
+      blockSchedule = {};
+      const activeBlocks = SYNC_CATALOG.filter(b =>
+        syncConfig.includeEnding || (b.secId !== 'chalisa' && b.secId !== 'aarti')
+      );
+      if (!activeBlocks.length) return;
+
+      const duration = getEffectiveDuration();
+      const pinned = [];
+      let prevTime = -1;
+      activeBlocks.forEach((b, idx) => {
+        if (syncConfig.anchors[b.id] !== undefined) {
+          let t = Math.max(0, Number(syncConfig.anchors[b.id]) || 0);
+          if (t <= prevTime) t = prevTime + 1;
+          prevTime = t;
+          pinned.push({ idx, time: t });
+        }
+      });
+
+      if (!pinned.length) {
+        distributeSegment(activeBlocks, 0, activeBlocks.length, 0, duration);
+      } else {
+        if (pinned[0].idx > 0) {
+          distributeSegment(activeBlocks, 0, pinned[0].idx, 0, Math.max(1, pinned[0].time));
+        }
+        for (let p = 0; p < pinned.length - 1; p++) {
+          const cur = pinned[p], nxt = pinned[p + 1];
+          distributeSegment(activeBlocks, cur.idx, nxt.idx, cur.time, Math.max(cur.time + 1, nxt.time));
+        }
+        const last = pinned[pinned.length - 1];
+        const tailEnd = Math.max(last.time + (activeBlocks.length - last.idx) * 15, duration);
+        distributeSegment(activeBlocks, last.idx, activeBlocks.length, last.time, tailEnd);
+      }
+    }
+
+    function formatTime(sec) {
+      if (!isFinite(sec) || sec < 0) sec = 0;
+      const s = Math.floor(sec);
+      const h = Math.floor(s / 3600);
+      const m = Math.floor((s % 3600) / 60);
+      const r = s % 60;
+      const pad = n => String(n).padStart(2, '0');
+      return h > 0 ? `${h}:${pad(m)}:${pad(r)}` : `${pad(m)}:${pad(r)}`;
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('syncToast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
+    }
+
+    function refreshSyncUI() {
+      rebuildSyncSchedule();
+      document.getElementById('offsetValueLabel').textContent = `${syncConfig.offset >= 0 ? '+' : ''}${syncConfig.offset}s`;
+      document.getElementById('includeEndingChk').checked = syncConfig.includeEnding;
+      const pinCount = Object.keys(syncConfig.anchors).length;
+      document.getElementById('pinCountBadge').textContent = `પિન કરેલા દોહા: ${pinCount}`;
+
+      const syncBtn = document.getElementById('syncToggleBtn');
+      syncBtn.textContent = autoSyncEnabled ? '🔄 સિંક: ચાલુ' : '🔄 સિંક: બંધ';
+      syncBtn.classList.toggle('active', autoSyncEnabled);
+
+      SYNC_CATALOG.forEach(b => {
+        const badge = document.getElementById('time-' + b.id);
+        const pinBtn = document.getElementById('pin-' + b.id);
+        const sched = blockSchedule[b.id];
+        if (badge) {
+          if (sched) {
+            const dispStart = Math.max(0, sched.start - syncConfig.offset);
+            badge.textContent = (sched.isPinned ? '📍 ' : '~') + formatTime(dispStart);
+            badge.classList.toggle('is-pinned', sched.isPinned);
+          } else {
+            badge.textContent = 'સિંક બહાર';
+            badge.classList.remove('is-pinned');
+          }
+        }
+        if (pinBtn) {
+          pinBtn.classList.toggle('pinned', syncConfig.anchors[b.id] !== undefined);
+        }
+      });
+
+      applyActiveHighlight(activeSyncBlockId, activeSyncLineIdx, false);
+    }
+
+    function applyActiveHighlight(blockId, lineIdx, shouldScroll) {
+      document.querySelectorAll('.verse-card.sync-active-card').forEach(el => el.classList.remove('sync-active-card'));
+      document.querySelectorAll('.sync-line.sync-active-line').forEach(el => el.classList.remove('sync-active-line'));
+      if (!blockId) return;
+
+      const card = document.getElementById(blockId);
+      if (!card) return;
+      card.classList.add('sync-active-card');
+
+      let targetEl = card;
+      if (lineIdx >= 0) {
+        const lineEl = card.querySelector(`.sync-line[data-line-idx="${lineIdx}"]`);
+        if (lineEl) {
+          lineEl.classList.add('sync-active-line');
+          targetEl = lineEl;
+        }
+      }
+
+      if (shouldScroll && autoSyncEnabled && !userScrolledAway) {
+        programmaticScrollUntil = Date.now() + 750;
+        targetEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    }
+
+    function findBlockAndLineAt(effectiveTime) {
+      let chosen = null;
+      for (let i = 0; i < SYNC_CATALOG.length; i++) {
+        const s = blockSchedule[SYNC_CATALOG[i].id];
+        if (!s) continue;
+        if (!chosen || effectiveTime >= s.start) chosen = s;
+        else break;
+      }
+      if (!chosen) return null;
+      let linePos = 0;
+      for (let j = 0; j < chosen.lineStarts.length; j++) {
+        if (effectiveTime >= chosen.lineStarts[j]) linePos = j;
+        else break;
+      }
+      const domLineIdx = chosen.domIndices[linePos] !== undefined ? chosen.domIndices[linePos] : -1;
+      return { sched: chosen, domLineIdx };
+    }
+
+    function tickYouTubeSync(forceScroll) {
+      if (!ytPlayer || !ytReady || typeof ytPlayer.getCurrentTime !== 'function') return;
+      const cur = ytPlayer.getCurrentTime() || 0;
+      const dur = getEffectiveDuration();
+      document.getElementById('ytTimeBadge').textContent = `${formatTime(cur)} / ${formatTime(dur)}`;
+
+      const effectiveTime = Math.max(0, cur + syncConfig.offset);
+      const match = findBlockAndLineAt(effectiveTime);
+      if (!match) return;
+
+      const newBlockId = match.sched.meta.id;
+      const newLineIdx = match.domLineIdx;
+      const changed = newBlockId !== activeSyncBlockId || newLineIdx !== activeSyncLineIdx;
+
+      activeSyncBlockId = newBlockId;
+      activeSyncLineIdx = newLineIdx;
+
+      document.getElementById('ytCurrentBlockLabel').textContent = match.sched.meta.title;
+      if (changed || forceScroll) {
+        const card = document.getElementById(newBlockId);
+        if (card) {
+          document.getElementById('liveTracker').textContent = card.dataset.label;
+          document.querySelectorAll('.doha-chip').forEach(ch => ch.classList.remove('current'));
+          const chip = document.getElementById(card.dataset.chip);
+          if (chip) chip.classList.add('current');
+        }
+        applyActiveHighlight(newBlockId, newLineIdx, forceScroll || ytPlaying);
+      }
+    }
+
+    function startSyncLoop() {
+      stopSyncLoop();
+      ytSyncTimer = setInterval(() => tickYouTubeSync(false), 300);
+    }
+    function stopSyncLoop() {
+      if (ytSyncTimer) { clearInterval(ytSyncTimer); ytSyncTimer = null; }
+    }
+
+    function onYouTubeIframeAPIReady() {
+      clearTimeout(ytLoadTimeout);
+      const vars = { playsinline: 1, rel: 0, modestbranding: 1, enablejsapi: 1 };
+      if (window.location.protocol && window.location.protocol.startsWith('http')) {
+        vars.origin = window.location.origin;
+      }
+      ytPlayer = new YT.Player('ytPlayer', {
+        videoId: YOUTUBE_VIDEO_ID,
+        playerVars: vars,
+        events: {
+          onReady: () => {
+            ytReady = true;
+            document.getElementById('ytStatusText').textContent = 'પ્લેયર તૈયાર છે • ▶ દબાવી પાઠ શરૂ કરો';
+            refreshSyncUI();
+            if (pendingSeekSeconds !== null) {
+              const s = pendingSeekSeconds;
+              pendingSeekSeconds = null;
+              ytPlayer.seekTo(s, true);
+              ytPlayer.playVideo();
+            }
+          },
+          onStateChange: (ev) => {
+            const btn = document.getElementById('ytPlayBtn');
+            const st = document.getElementById('ytStatusText');
+            if (ev.data === YT.PlayerState.PLAYING) {
+              ytPlaying = true;
+              if (scrollTimer) toggleAutoScroll();
+              btn.textContent = '⏸ થોભાવો';
+              st.textContent = autoSyncEnabled ? 'વિડિયો અને લિરિક્સ સિંક ચાલુ છે' : 'વિડિયો ચાલી રહ્યો છે (સિંક બંધ)';
+              refreshSyncUI();
+              startSyncLoop();
+              tickYouTubeSync(true);
+            } else if (ev.data === YT.PlayerState.PAUSED) {
+              ytPlaying = false;
+              btn.textContent = '▶ ચલાવો';
+              st.textContent = 'વિડિયો થોભાવેલ છે';
+              stopSyncLoop();
+              tickYouTubeSync(false);
+            } else if (ev.data === YT.PlayerState.ENDED) {
+              ytPlaying = false;
+              btn.textContent = '▶ ફરી ચલાવો';
+              st.textContent = 'પાઠ પૂર્ણ થયો • જય સિયા રામ';
+              stopSyncLoop();
+            } else if (ev.data === YT.PlayerState.BUFFERING) {
+              st.textContent = 'વિડિયો બફર થઈ રહ્યો છે...';
+            }
+          },
+          onError: (ev) => {
+            ytPlaying = false;
+            stopSyncLoop();
+            document.getElementById('ytStatusText').textContent =
+              `વિડિયો લોડ થઈ શક્યો નથી (કોડ ${ev.data}). નીચે "YouTube માં ખોલો" વાપરો.`;
+          }
+        }
+      });
+    }
+
+    function loadYouTubeApiScript() {
+      clearTimeout(ytLoadTimeout);
+      if (window.YT && window.YT.Player) {
+        onYouTubeIframeAPIReady();
+        return;
+      }
+      const prev = document.getElementById('yt-iframe-api-script');
+      if (prev) prev.remove();
+      const s = document.createElement('script');
+      s.id = 'yt-iframe-api-script';
+      s.src = 'https://www.youtube.com/iframe_api';
+      s.async = true;
+      document.head.appendChild(s);
+      ytLoadTimeout = setTimeout(() => {
+        if (!ytReady) {
+          document.getElementById('ytStatusText').textContent =
+            'YouTube લોડ ન થયું (ઇન્ટરનેટ તપાસો અથવા "↻ ફરી લોડ" દબાવો)';
+        }
+      }, 9000);
+    }
+
+    function reloadYouTubeApi() {
+      ytReady = false;
+      document.getElementById('ytStatusText').textContent = 'YouTube પ્લેયર ફરી લોડ થઈ રહ્યું છે...';
+      loadYouTubeApiScript();
+    }
+
+    function toggleYtPlay() {
+      if (!ytPlayer || !ytReady) { showToast('YouTube પ્લેયર લોડ થઈ રહ્યું છે...'); return; }
+      if (ytPlaying) ytPlayer.pauseVideo();
+      else ytPlayer.playVideo();
+    }
+
+    function seekYtBy(delta) {
+      if (!ytPlayer || !ytReady) return;
+      const next = Math.max(0, (ytPlayer.getCurrentTime() || 0) + delta);
+      ytPlayer.seekTo(next, true);
+      userScrolledAway = false;
+      document.getElementById('resumeSyncBtn').style.display = 'none';
+      setTimeout(() => tickYouTubeSync(true), 200);
+    }
+
+    function setYtRate(rate) {
+      if (ytPlayer && ytReady && typeof ytPlayer.setPlaybackRate === 'function') {
+        ytPlayer.setPlaybackRate(parseFloat(rate) || 1);
+      }
+    }
+
+    function toggleAutoSync() {
+      autoSyncEnabled = !autoSyncEnabled;
+      localStorage.setItem('sk_auto_sync', autoSyncEnabled ? '1' : '0');
+      if (autoSyncEnabled) {
+        userScrolledAway = false;
+        document.getElementById('resumeSyncBtn').style.display = 'none';
+        tickYouTubeSync(true);
+      }
+      refreshSyncUI();
+    }
+
+    function resumeAutoSyncScroll() {
+      userScrolledAway = false;
+      document.getElementById('resumeSyncBtn').style.display = 'none';
+      if (activeSection !== 'all') { activeSection = 'all'; buildTabs(); renderReader(); }
+      tickYouTubeSync(true);
+    }
+
+    function playFromBlock(blockId) {
+      const sched = blockSchedule[blockId];
+      if (!sched) {
+        showToast('આ વિભાગ હાલ સિંક સ્કોપમાં નથી (સેટિંગ્સમાં ચાલુ કરો)');
+        return;
+      }
+      const dock = document.getElementById('videoDock');
+      if (dock.classList.contains('is-collapsed')) {
+        dock.classList.remove('is-collapsed');
+        document.getElementById('collapsePlayerBtn').textContent = '▾ સંકેલો';
+      }
+      const targetTime = Math.max(0, sched.start - syncConfig.offset);
+      userScrolledAway = false;
+      document.getElementById('resumeSyncBtn').style.display = 'none';
+      if (activeSection !== 'all') { activeSection = 'all'; buildTabs(); renderReader(); }
+      if (!ytPlayer || !ytReady) {
+        pendingSeekSeconds = targetTime;
+        showToast('પ્લેયર તૈયાર થતા જ ' + formatTime(targetTime) + ' થી શરૂ થશે');
+        return;
+      }
+      ytPlayer.seekTo(targetTime, true);
+      ytPlayer.playVideo();
+      activeSyncBlockId = blockId;
+      activeSyncLineIdx = sched.domIndices[0] !== undefined ? sched.domIndices[0] : -1;
+      applyActiveHighlight(activeSyncBlockId, activeSyncLineIdx, true);
+      showToast(`▶ ${sched.meta.title} (${formatTime(targetTime)})`);
+    }
+
+    function pinBlockToCurrentTime(blockId) {
+      if (!ytPlayer || !ytReady) {
+        showToast('પહેલા YouTube વિડિયો લોડ/ચાલુ થવા દો');
+        return;
+      }
+      const cur = Math.max(0, Math.round((ytPlayer.getCurrentTime() || 0) + syncConfig.offset));
+      syncConfig.anchors[blockId] = cur;
+      saveSyncConfig();
+      refreshSyncUI();
+      tickYouTubeSync(false);
+      const entry = SYNC_CATALOG.find(b => b.id === blockId);
+      showToast(`📍 ${entry ? entry.title : 'દોહા'} → ${formatTime(cur)} પર સિંક સેટ થયું`);
+    }
+
+    function toggleMiniPlayer() {
+      const dock = document.getElementById('videoDock');
+      dock.classList.remove('is-collapsed');
+      const isMini = dock.classList.toggle('is-mini');
+      document.getElementById('miniPlayerBtn').textContent = isMini ? '⛶ મોટો પ્લેયર' : '📌 મિની પ્લેયર';
+      document.getElementById('collapsePlayerBtn').textContent = '▾ સંકેલો';
+    }
+
+    function toggleCollapsePlayer() {
+      const dock = document.getElementById('videoDock');
+      dock.classList.remove('is-mini');
+      const isCol = dock.classList.toggle('is-collapsed');
+      document.getElementById('miniPlayerBtn').textContent = '📌 મિની પ્લેયર';
+      document.getElementById('collapsePlayerBtn').textContent = isCol ? '▸ ખોલો' : '▾ સંકેલો';
+    }
+
+    function toggleSyncSettings() {
+      document.getElementById('syncSettingsPanel').classList.toggle('open');
+    }
+
+    function adjustGlobalOffset(delta) {
+      syncConfig.offset += delta;
+      saveSyncConfig();
+      refreshSyncUI();
+      tickYouTubeSync(false);
+      showToast(`સમય ઓફસેટ: ${syncConfig.offset >= 0 ? '+' : ''}${syncConfig.offset}s`);
+    }
+
+    function resetGlobalOffset() {
+      syncConfig.offset = 0;
+      saveSyncConfig();
+      refreshSyncUI();
+      tickYouTubeSync(false);
+      showToast('સમય ઓફસેટ 0s પર રીસેટ થયો');
+    }
+
+    function toggleIncludeEnding(checked) {
+      syncConfig.includeEnding = !!checked;
+      saveSyncConfig();
+      refreshSyncUI();
+    }
+
+    function resetAllPins() {
+      syncConfig.anchors = {};
+      saveSyncConfig();
+      refreshSyncUI();
+      showToast('બધા પિન કરેલા સિંક પોઈન્ટ સાફ થઈ ગયા');
+    }
+
+    function toggleSyncJsonBox() {
+      const box = document.getElementById('syncJsonBox');
+      const acts = document.getElementById('syncJsonActions');
+      const show = box.style.display !== 'block';
+      box.style.display = show ? 'block' : 'none';
+      acts.style.display = show ? 'flex' : 'none';
+      if (show) box.value = JSON.stringify(syncConfig);
+    }
+
+    function copySyncJson() {
+      const box = document.getElementById('syncJsonBox');
+      box.value = JSON.stringify(syncConfig);
+      box.select();
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(box.value).then(() => showToast('સિંક ડેટા કોપી થયો')).catch(() => showToast('કોપી કરવા ટેક્સ્ટ પસંદ છે'));
+      } else {
+        document.execCommand('copy');
+        showToast('સિંક ડેટા કોપી થયો');
+      }
+    }
+
+    function importSyncJson() {
+      try {
+        const parsed = JSON.parse(document.getElementById('syncJsonBox').value);
+        syncConfig = {
+          offset: Number(parsed.offset) || 0,
+          includeEnding: parsed.includeEnding !== false,
+          anchors: parsed.anchors && typeof parsed.anchors === 'object' ? parsed.anchors : {}
+        };
+        saveSyncConfig();
+        refreshSyncUI();
+        showToast('સિંક ડેટા સફળતાપૂર્વક લાગુ થયો');
+      } catch (e) {
+        showToast('અમાન્ય JSON ફોર્મેટ');
+      }
+    }
+
     setTheme(localStorage.getItem('sk_theme') || 'kesari');
     buildTabs(); buildDohaIndex(); renderReader(); checkBookmark();
+    loadYouTubeApiScript();
   </script>
 </body>
 </html>
